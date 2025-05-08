@@ -965,3 +965,31 @@
 &sensor_thermal_ddr1 {
 	critical-action = "shutdown";
 };
+
+&wwdt0 {
+	status = "okay";
+};
+
+&wwdt1 {
+	status = "okay";
+};
+
+&wwdt2 {
+	status = "okay";
+};
+
+&wwdt3 {
+	status = "okay";
+};
+
+&wwdt4 {
+	status = "okay";
+};
+
+&wwdt5 {
+	status = "okay";
+};
+
+&wwdt6 {
+	status = "okay";
+};
