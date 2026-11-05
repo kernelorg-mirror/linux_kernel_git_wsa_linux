@@ -43,6 +43,7 @@ enum fixed_clk {
 	FIXED_CLK_66M,
 	FIXED_CLK_133M,
 	FIXED_CLK_266M,
+	FIXED_CLK_OSC,
 };
 
 static const unsigned long fixed_clk_rates[] = {
@@ -50,6 +51,7 @@ static const unsigned long fixed_clk_rates[] = {
 	[FIXED_CLK_66M] = 66666000,
 	[FIXED_CLK_133M] = 133330000,
 	[FIXED_CLK_266M] = 266660000,
+	[FIXED_CLK_OSC] = 130208,
 };
 
 #define FIXED_CLK_OFFSET	0x8000
@@ -297,6 +299,12 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
 	 * now, the fuse is considered not readable, but RCLK is always 32768.
 	 */
 	{ R8A78000_CPG_RCLK_RT_MAIN,		FIXED_CLK(32768) },
+	/*
+	 * OSCCLK has EXTAL as a source divided by a fused value. The value can
+	 * be read from the OSCCKCR register. For now, we use the default value
+	 * for a 16.666MHz EXTAL as a fixed clock.
+	 */
+	{ R8A78000_CPG_OSCCLK,			FIXED_CLK(OSC) },
 };
 
 static const struct cpg_data r8a78000_cpg_data = {
