@@ -664,6 +664,11 @@ static const struct mod_id_map_entry r8a78000_mdlc_perw_mod_fw[] = {
 
 static const struct mod_id_map_entry r8a78000_mdlc_rt_mod_fw[] = {
 	{ 0xa1, 387, -1 },	/* RWDTCNT */
+	/*
+	 * SWDT0/1 ordering is different from RWDT but firmware didn't notice,
+	 * so we request SWDT1 when we actually want SWDT0
+	 */
+	{ 0xcc, 430, -1 },	/* SWDTCNT */
 };
 
 static const struct mod_id_map_entry r8a78000_mdlc_scp_mod_fw[] = {
