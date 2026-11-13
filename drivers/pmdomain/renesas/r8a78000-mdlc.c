@@ -662,6 +662,10 @@ static const struct mod_id_map_entry r8a78000_mdlc_perw_mod_fw[] = {
 	{ 0x57, 227, -1 },	/* HSCIF3 */
 };
 
+static const struct mod_id_map_entry r8a78000_mdlc_rt_mod_fw[] = {
+	{ 0xa1, 387, -1 },	/* RWDTCNT */
+};
+
 static const struct mod_id_map_entry r8a78000_mdlc_scp_mod_fw[] = {
 	{ 0x50, 776, 1459 },	/* MSI0 / MSO_SCP_MAIN */
 	{ 0x51, 777, 1459 },	/* MSI1 / MSO_SCP_MAIN */
@@ -673,6 +677,9 @@ static const struct mdlc_info r8a78000_mdlc_fw[] = {
 	{
 		.base = 0xc05d0000,
 		MOD_ID_MAP(r8a78000_mdlc_perw_mod_fw),
+	}, {
+		.base = 0x19440000,
+		MOD_ID_MAP(r8a78000_mdlc_rt_mod_fw),
 	}, {
 		.base = 0xc1330000,
 		MOD_ID_MAP(r8a78000_mdlc_scp_mod_fw),
