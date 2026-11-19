@@ -207,3 +207,9 @@
 		reg = <0x1300 0x100>;
 	};
 };
+
+&swdt {
+	/* Needs 'devmem 0xc1320420 32 0' to allow SWDT resets */
+	timeout-sec = <2>;
+	status = "okay";
+};
