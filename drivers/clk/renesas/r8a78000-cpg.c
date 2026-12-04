@@ -40,6 +40,7 @@ struct cpg_data {
 
 enum fixed_clk {
 	FIXED_CLK_32768,
+	FIXED_CLK_16M,
 	FIXED_CLK_66M,
 	FIXED_CLK_133M,
 	FIXED_CLK_266M,
@@ -48,6 +49,7 @@ enum fixed_clk {
 
 static const unsigned long fixed_clk_rates[] = {
 	[FIXED_CLK_32768] = 32768,
+	[FIXED_CLK_16M] = 16666500,
 	[FIXED_CLK_66M] = 66666000,
 	[FIXED_CLK_133M] = 133330000,
 	[FIXED_CLK_266M] = 266660000,
@@ -285,6 +287,7 @@ static const struct clk_id_map_entry r8a78000_cpg_default[] = {
 	MAP_FIXED(R8A78000_CPG_SGASYNCD4_PERW_BUS,	266M),
 	MAP_FIXED(R8A78000_CPG_SGASYNCD8_PERW_BUS,	133M),
 	MAP_FIXED(R8A78000_CPG_SGASYNCD16_PERW_BUS,	66M),
+	MAP_FIXED(R8A78000_CPG_SASYNCD4_RT_MAIN,	16M),
 #undef MAP_FIXED
 };
 
@@ -294,6 +297,7 @@ static const struct clk_id_map_entry r8a78000_cpg_fw[] = {
 	{ R8A78000_CPG_SGASYNCD16_PERW_BUS,	1663 },
 	{ R8A78000_CPG_MSO_SCP_MAIN,		1459 },
 	{ R8A78000_CPG_MSOCK_PERW_BUS,		1667 },
+	{ R8A78000_CPG_SASYNCD4_RT_MAIN,	1392 },
 	/*
 	 * RCLK can be fused to have EXTALR or HSIOSC/8138 as a source. Up to
 	 * now, the fuse is considered not readable, but RCLK is always 32768.
