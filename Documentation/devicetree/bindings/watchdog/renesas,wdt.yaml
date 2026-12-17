@@ -114,6 +114,12 @@ allOf:
           minItems: 2
       required:
         - reset-names
+    else:
+      properties:
+        resets:
+          maxItems: 1
+        reset-names:
+          maxItems: 1
 
 additionalProperties: false
 
